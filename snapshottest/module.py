@@ -28,17 +28,7 @@ class SnapshotModule(object):
         self.imports["snapshottest"].add("Snapshot")
 
     def load_snapshots(self):
-        try:
-            source = imp.load_source(self.module, self.filepath)
-        # except FileNotFoundError:  # Python 3
-        except (IOError, OSError) as err:
-            if err.errno == errno.ENOENT:
-                return Snapshot()
-            else:
-                raise
-        else:
-            assert isinstance(source.snapshots, Snapshot)
-            return source.snapshots
+        pass
 
     def visit(self, snapshot_name):
         self.visited_snapshots.add(snapshot_name)
