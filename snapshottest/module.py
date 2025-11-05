@@ -63,10 +63,6 @@ class SnapshotModule(object):
         return unvisited_snapshots, unvisited_modules
 
     @classmethod
-    def get_modules(cls):
-        return SnapshotModule._snapshot_modules.values()
-
-    @classmethod
     def stats_for_module(cls, getter):
         count_snapshots = 0
         count_modules = 0
@@ -108,12 +104,6 @@ class SnapshotModule(object):
         if not self._original_snapshot:
             self._original_snapshot = self.load_snapshots()
         return self._original_snapshot
-
-    @property
-    def snapshots(self):
-        if not self._snapshots:
-            self._snapshots = Snapshot(self.original_snapshot)
-        return self._snapshots
 
     def __getitem__(self, test_name):
         try:
