@@ -60,7 +60,7 @@ def trepr(s):
     quotes, dquotes = "'''", '"""'
     if quotes in text:
         if dquotes in text:
-            text = text.replace(quotes, "\\'\\'\\'")
+            pass
         else:
             quotes = dquotes
     return "%s%s%s" % (quotes, text, quotes)
