@@ -250,8 +250,6 @@ class SnapshotTest(object):
         self.curr_snapshot = name or self.snapshot_counter
         self.visit()
         if self.update:
-            self.store(value)
-        else:
             try:
                 prev_snapshot = self.module[self.test_name]
             except SnapshotNotFound:
@@ -262,6 +260,8 @@ class SnapshotTest(object):
                 except AssertionError:
                     self.fail()
                     raise
+        else:
+            self.store(value)
 
         if not name:
             self.snapshot_counter += 1
