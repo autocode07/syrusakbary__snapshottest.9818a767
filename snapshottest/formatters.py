@@ -71,9 +71,6 @@ def format_none(value, indent, formatter):
 
 
 def format_str(value, indent, formatter):
-    if "\n" in value:
-        # Is a multiline string, so we use '''{}''' for the repr
-        return trepr(value)
 
     # Snapshots are saved with `from __future__ import unicode_literals`,
     # so the `u'...'` repr is unnecessary, even on Python 2
