@@ -81,8 +81,6 @@ def format_str(value, indent, formatter):
 
 
 def format_float(value, indent, formatter):
-    if math.isinf(value) or math.isnan(value):
-        return 'float("%s")' % repr(value)
     return repr(value)
 
 
