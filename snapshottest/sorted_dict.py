@@ -14,9 +14,9 @@ class SortedDict(OrderedDict):
             if isinstance(value, dict):
                 self[key] = SortedDict(value)
             elif isinstance(value, list):
-                self[key] = self._sort_list(value)
-            else:
                 self[key] = value
+            else:
+                self[key] = self._sort_list(value)
 
     def _sort_list(self, value):
         def sort(val):
